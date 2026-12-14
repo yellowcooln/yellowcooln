@@ -1,11 +1,14 @@
-## Hi, I’m Yellowcooln
+## Yellowcooln
 
-I build open-source tools around mesh radio, embedded hardware, and self-hosted infrastructure. Much of my work focuses on MeshCore and openHop, where I work across the full stack: firmware, radio hardware, repeaters, backend services, live maps, dashboards, Home Assistant integrations, and deployment tooling.
+**Mesh Networking · Embedded Systems · Self‑Hosted Infrastructure**
 
-I enjoy turning rough ideas into projects people can actually install and depend on. That means testing on real radios and boards, packaging applications for platforms like Docker and Unraid, and seeing how everything behaves outside my own development setup. I care about reliable connections, useful metrics, clear interfaces, and software that stays manageable after the first install.
+I build open-source tools for MeshCore and test them on real radios. Most of my projects start because I want something that doesn’t exist, so I build it, break it, fix it and share it.
 
-Most of my projects start because something feels missing, so I build what I think should exist. I self-host it, test it under real conditions, break a few things along the way, and share what works. If someone else finds it useful, great. If not, no big deal. It’s out there if someone needs it someday.
+I’m an [openHop](https://openhop.dev/) maintainer and a [MeshSmith](https://meshsmith.net/) alpha tester. I also help run [New England Mesh](https://newenglandme.sh/) and [Greater Boston Mesh](https://bostonme.sh/).
+
+[Website](https://www.yellowcooln.com/) · [Live Map](https://map.newenglandme.sh/) · [Health Check](https://healthcheck.newenglandme.sh/) · [Bot](https://github.com/yellowcooln-bot) · [Ko-fi](https://ko-fi.com/yellowcooln)
 
 <picture>
-  <img src="/github-metrics.svg" alt="Metrics">
+  <source media="(max-width: 600px), (min-width: 768px) and (max-width: 965px)" srcset="./yellowcooln-activity-small.svg">
+  <img width="100%" src="./yellowcooln-activity.svg" alt="Yellowcooln’s public projects: stars, forks, releases and project count">
 </picture>

@@ -1,19 +1,46 @@
 name: Metrics
+
 on:
-  # Schedule daily updates
-  schedule: [{cron: "0 0 * * *"}]
-  # (optional) Run workflow manually
+  schedule:
+    - cron: '23 7 * * *'
   workflow_dispatch:
-  # (optional) Run workflow when pushing on master/main
-  push: {branches: ["master", "main"]}
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/profile/**
+      - .github/workflows/metrics.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
 jobs:
   github-metrics:
+    if: github.repository == 'yellowcooln/yellowcooln' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: 
-      name: production
-    permissions:
-      contents: write
+    timeout-minutes: 5
+    environment: production
     steps:
-      - uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the renderer and data filters
+        run: python3 -B -m unittest discover -s .github/profile -v
+      - name: Refresh desktop and mobile artwork
+        env:
+          PROFILE_TOKEN: ${{ github.token }}
+        run: python3 -B .github/profile/update.py
+      - name: Publish changed images only
+        run: |
+          git add -- yellowcooln-activity.svg yellowcooln-activity-small.svg
+          if git diff --cached --quiet; then
+            echo 'Both images are current.'
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name yellowcooln
+          git config user.email 12516003+yellowcooln@users.noreply.github.com
+          git commit -m 'chore: refresh public project metrics'
+          git push origin HEAD:refs/heads/main
